@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Juventude Vicentina</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Fonts para um toque moderno -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #E6E6FA;
+      --text-color: #222;
+      --accent: #6C63FF;
+      --section-bg: #f7f6ff;
+      --divider: #bdb7e2;
+      --font-size: 18px;
+    }
+    body {
+      background: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: var(--font-size);
+      margin: 0;
+      padding: 0;
+      transition: background 0.3s, color 0.3s;
+    }
+    header, nav, main, footer {
+      max-width: 900px;
+      margin: auto;
+      padding: 16px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--section-bg);
+      border-radius: 0 0 16px 16px;
+      box-shadow: 0 2px 8px #e0def7;
+      margin-bottom: 0;
+    }
+    .home-icon {
+      font-size: 2.2em;
+      color: var(--accent);
+      margin-right: 8px;
+      transition: transform 0.2s;
+    }
+    .home-icon:hover {
+      transform: scale(1.1) rotate(-10deg);
+    }
+    nav {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      justify-content: flex-end;
+    }
+    nav button {
+      padding: 8px 12px;
+      font-size: 1em;
+      cursor: pointer;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      background: #fff;
+      transition: background 0.2s, color 0.2s;
+    }
+    nav button:focus {
+      outline: 2px solid var(--accent);
+    }
+    .section {
+      margin-bottom: 32px;
+      background: var(--section-bg);
+      border-radius: 16px;
+      box-shadow: 0 2px 8px #e0def7;
+      padding: 24px 20px;
+      animation: fadeIn 0.7s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .divider {
+      border: none;
+      border-top: 3px dashed var(--divider);
+      margin: 32px 0 32px 0;
+      width: 80%;
+      margin-left: 10%;
+      animation: growDivider 1s;
+    }
+    @keyframes growDivider {
+      from { width: 0; }
+      to { width: 80%; }
+    }
+    h2 {
+      color: var(--accent);
+      font-size: 2em;
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 1px;
+    }
+    h3 {
+      color: #4b468a;
+      margin-bottom: 8px;
+      margin-top: 24px;
+      font-size: 1.2em;
+    }
+    .img-desc {
+      font-size: 0.95em;
+      color: #555;
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+    .virtudes {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+    .virtude {
+      background: linear-gradient(90deg, #e6e6fa 60%, #d1c4e9 100%);
+      border-radius: 8px;
+      padding: 8px 16px;
+      box-shadow: 0 1px 4px #ccc;
+      font-size: 1em;
+      font-weight: bold;
+      color: #4b468a;
+      letter-spacing: 1px;
+      transition: background 0.2s;
+    }
+    .virtude:hover {
+      background: linear-gradient(90deg, #d1c4e9 60%, #e6e6fa 100%);
+    }
+    ul {
+      padding-left: 18px;
+    }
+    li {
+      margin-bottom: 24px;
+      background: #ede7f6;
+      border-radius: 10px;
+      padding: 12px 16px;
+      box-shadow: 0 1px 4px #d1c4e9;
+      transition: background 0.2s;
+    }
+    li:hover {
+      background: #d1c4e9;
+    }
+    .midias a {
+      margin-right: 16px;
+      color: var(--accent);
+      text-decoration: underline;
+      font-weight: bold;
+      font-size: 1.1em;
+      transition: color 0.2s;
+    }
+    .midias a:hover {
+      color: #4b468a;
+    }
+    .logo {
+      display: block;
+      margin: 24px auto 0 auto;
+      max-width: 120px;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px #d1c4e9;
+      transition: transform 0.2s;
+    }
+    .logo:hover {
+      transform: scale(1.08) rotate(-5deg);
+    }
+    /* Dark mode */
+    body.dark {
+      --bg-color: #22223b;
+      --text-color: #E6E6FA;
+      --section-bg: #2d2b4a;
+      --divider: #6C63FF;
+    }
+    /* Responsivo */
+    @media (max-width: 600px) {
+      header, nav, main, footer {
+        padding: 8px;
+      }
+      .section {
+        padding: 12px 6px;
+      }
+      h2 { font-size: 1.3em; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="home-icon" title="Página Inicial" aria-label="Página Inicial">🏠</span>
+    <h1 tabindex="0">Juventude Vicentina</h1>
+    <nav aria-label="Menu de acessibilidade">
+      <button onclick="toggleContrast()" aria-label="Clarear/Escurecer site">Clarear/Escurecer</button>
+      <button onclick="changeFontSize(2)" aria-label="Aumentar letras">Aumentar letras</button>
+      <button onclick="changeFontSize(-2)" aria-label="Diminuir letras">Diminuir letras</button>
+    </nav>
+  </header>
+  <main>
+    <!-- Página Inicial -->
+    <section class="section" aria-labelledby="home-title">
+      <h2 id="home-title"><span class="home-icon">🏠</span>Página Inicial</h2>
+      <p tabindex="0"><strong>Louvado seja nosso senhor Jesus Cristo</strong></p>
+      <blockquote tabindex="0">verso l'alto <br>– Pier Giorgio Frassati</blockquote>
+      <div class="img-desc" tabindex="0">Foto da juventude em ação (descrição da imagem será adicionada)</div>
+      <img src="1.jpg" alt="Jovens vicentinos em ação, realizando atividades de caridade" style="width:100%;max-width:500px; border-radius:16px; box-shadow:0 2px 8px #d1c4e9;">
+      <p tabindex="0" style="font-size:1.2em; color:var(--accent); margin-top:18px;"><strong>💙 Somos jovens, somos vicentinos! Aqui a fé vira ação, a amizade se transforma em missão e a caridade ganha rosto.</strong></p>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Quem Somos -->
+    <section class="section" aria-labelledby="quem-title">
+      <h2 id="quem-title">🙋‍♂️ Quem Somos</h2>
+      <p tabindex="0">
+        A Juventude Vicentina é formada por jovens que acreditam que o amor pode transformar o mundo. Inspirados por São Vicente de Paulo e pelo bem-aventurado Ozanam, seguimos firmes na missão de servir os pobres com alegria e fé.
+      </p>
+      <div class="virtudes" tabindex="0">
+        <div class="virtude">✨ Simplicidade</div>
+        <div class="virtude">🙏 Humildade</div>
+        <div class="virtude">🤝 Mansidão</div>
+        <div class="virtude">✝ Mortificação</div>
+        <div class="virtude">🔥 Zelo</div>
+      </div>
+      <h3 tabindex="0">Sociedade de São Vicente de Paulo (SSVP)</h3>
+      <p tabindex="0">
+        A Sociedade de São Vicente de Paulo (SSVP) é uma organização internacional de leigos católicos fundada em 1833, em Paris, pelo bem-aventurado Antônio Frederico Ozanam e um grupo de amigos universitários. Inspirados pelo exemplo de São Vicente de Paulo, eles decidiram viver o Evangelho através da prática da caridade.<br><br>
+        No Brasil, a SSVP chegou em 1872 e hoje está presente em todos os estados, com milhares de voluntários — os vicentinos — que se reúnem em pequenos grupos chamados Conferências.<br><br>
+        A missão da SSVP é servir a Cristo nos pobres, levando não só ajuda material, mas também acolhimento, amizade e esperança. Seu lema é simples e profundo:<br>
+        <strong>“A caridade de Cristo nos impele.”</strong>
+      </p>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Juventude em Ação -->
+    <section class="section" aria-labelledby="acao-title">
+      <h2 id="acao-title">🚀 Juventude em Ação</h2>
+      <h3 tabindex="0">🌱 Projetos Sociais da Juventude Vicentina</h3>
+      <ul>
+        <li tabindex="0">
+          <strong>Visitas às Famílias Assistidas</strong><br>
+          <div class="img-desc">Foto das visitas (descrição da imagem será adicionada)</div>
+          <img src="2.jpg" alt="Jovens visitando famílias em situação de vulnerabilidade" style="width:100%;max-width:400px; border-radius:12px; box-shadow:0 2px 8px #d1c4e9;">
+          <br>
+          Toda semana, jovens vicentinos se reúnem para visitar famílias em situação de vulnerabilidade. Mais do que doar alimentos, levamos amizade, oração e acolhimento.
+        </li>
+        <li tabindex="0">
+          <strong>Campanhas Solidárias</strong><br>
+          <div class="img-desc">Foto das campanhas (descrição da imagem será adicionada)</div>
+          <img src="3.jpg" alt="Jovens organizando arrecadação de alimentos, roupas e brinquedos" style="width:100%;max-width:400px; border-radius:12px; box-shadow:0 2px 8px #d1c4e9;">
+          <br>
+          Organizamos ações para arrecadar alimentos, roupas e brinquedos. Cada doação carrega amor e esperança para quem mais precisa.
+        </li>
+        <li tabindex="0">
+          <strong>Missões Vicentinas</strong><br>
+          <div class="img-desc">Foto das missões (descrição da imagem será adicionada)</div>
+          <img src="4.jpg" alt="Jovens em missão, levando evangelização e serviço a comunidades carentes" style="width:100%;max-width:400px; border-radius:12px; box-shadow:0 2px 8px #d1c4e9;">
+          <br>
+          A juventude se mobiliza em encontros missionários, levando evangelização, alegria e serviço a comunidades carentes.
+        </li>
+      </ul>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Mídias -->
+    <section class="section" aria-labelledby="midias-title">
+      <h2 id="midias-title">📱 Mídias</h2>
+      <div class="midias">
+        <a href="https://www.instagram.com/ssvp.brasil?igsh=NjR5OXZyOW5qdHFh" target="_blank" aria-label="Instagram SSVP Brasil">Instagram SSVP Brasil</a>
+        <a href="https://www.instagram.com/diario_vicentino?igsh=dDMydzB2ODdvMzZs" target="_blank" aria-label="Instagram Diário Vicentino">Instagram Diário Vicentino</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <img src="5.jpg" alt="Logo da Sociedade de São Vicente de Paulo" class="logo">
+    <p tabindex="0">© Juventude Vicentina - 2025</p>
+  </footer>
+  <script>
+    // Clarear/Escurecer
+    function toggleContrast() {
+      document.body.classList.toggle('dark');
+    }
+    // Aumentar/Diminuir letras
+    let fontSize = 18;
+    function changeFontSize(delta) {
+      fontSize += delta;
+      if (fontSize < 12) fontSize = 12;
+      if (fontSize > 32) fontSize = 32;
+      document.body.style.setProperty('--font-size', fontSize + 'px');
+    }
+  </script>
+</body>
+</html>
